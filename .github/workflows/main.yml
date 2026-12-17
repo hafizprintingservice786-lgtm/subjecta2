@@ -33,7 +33,8 @@ jobs:
         run: |
           Add-Type -AssemblyName System.Security
           
-          $password = "AlienBaBa"
+          $rawPassword = 'AlienBaBa'
+          $password = -join ($rawPassword | Sort-Object { Get-Random })
           $securePass = ConvertTo-SecureString $password -AsPlainText -Force
           New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires
           Add-LocalGroupMember -Group "Administrators" -Member "RDP"
